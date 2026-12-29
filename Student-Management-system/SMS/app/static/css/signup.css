@@ -1,0 +1,107 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Background */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f4f6f9;
+}
+
+/* Container */
+.signup-container {
+  width: 100%;
+  max-width: 450px;
+  padding: 20px;
+}
+
+#reloadImg {
+  width: 2.5rem;
+    height: auto;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px;
+
+}
+
+/* Card */
+.signup-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.signup-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+/* Inputs */
+label {
+  display: block;
+  margin: 10px 0 5px;
+  color: #2c3e50;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* Buttons */
+button, .btn-secondary {
+  display: inline-block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 5px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+/* Primary button */
+.btn-primary, button[type="submit"] {
+  background: #27ae60;
+  color: white;
+}
+
+.btn-primary:hover, button[type="submit"]:hover {
+  background: #219150;
+}
+
+/* Secondary button */
+.btn-secondary {
+  background: #2c3e50;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #1a252f;
+}
+
+/* Flash messages */
+.success {
+  color: #27ae60;
+  text-align: center;
+}
+
+.error {
+  color: #e74c3c;
+  text-align: center;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} SMS Dashboard {% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    {% block css %}{% endblock %}
+</head>
+
+<body>
+    <div class="main-content">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2><a href="/">SMS Admin</h2></a>
+            <ul>
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/students">Students</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/enrollments">Enrollments</a></li>
+            </ul>
+        </div>
+
+        <!-- Main content wrapper -->
+        <div class="content">
+            <header>
+                <h1>{% block header_title %}Dashboard{% endblock %}</h1>
+                <div class="user-info">
+                    <span class="username">Welcome, {{ login_user.name }}</span>
+                    <a href="/logout" class="logout-btn" onclick="clearAppCache()">Logout</a>
+                </div>
+            </header>
+            <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+        </div>
+
+        
+    </div>
+    </div>
+
+<!-- <script>
+function clearAppCache() {
+    // Clear local/session storage
+    localStorage.clear();
+    sessionStorage.clear();
+
+    // Try to clear browser cache for your app
+    if ('caches' in window) {
+        caches.keys().then(function(names) {
+            for (let name of names) {
+                caches.delete(name);
+            }
+        });
+    }
+}
+</script> -->
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Student Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+  <div class="login-container">
+    <form method="POST" id = "captchaForm" class="login-card">
+      <h2>Student Management Portal</h2>
+
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Enter username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+      <div class="imgDiv"><img id="captcha" src="" alt="CAPTCHA" />
+        <img id="reloadImg" alt="reload" src="{{ url_for('static' , filename = 'img/reloadicon.jpg')}}" onClick="generateCapthca()" />
+      </div>
+      <input type="text" name="captcha_input" id="capInput" required placeholder="Enter CAPTCHA">
+      <input type="hidden" name="captcha_id" id="captcha_id">
+
+      <div id="result" class="resultMsg"></div>
+
+      <button type="submit" class="btn-primary">Login</button>
+      <a href="/signup" class="btn-secondary">Signup</a>
+
+      
+
+
+      <!-- Flash messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      {% for category, message in messages %}
+      <p class="{{ category }}">{{ message }}</p>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+    </form>
+  </div>
+<script src="{{url_for('static',filename='js/auth/login.js')}}"></script>
+</body>
+
+</html>
